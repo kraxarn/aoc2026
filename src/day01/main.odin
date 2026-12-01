@@ -39,5 +39,12 @@ main :: proc() {
 	mul :: proc(v: int, u: Value) -> int {
 		return v * u.id
 	}
-	fmt.println("result:", slice.reduce(sorted[:3], 1, mul))
+	fmt.println("part 1:", slice.reduce(sorted[:3], 1, mul))
+
+	min_num :: proc(i, j: Value) -> bool {
+		return i.num < j.num
+	}
+	slice.sort_by(sorted[:], min_num)
+
+	fmt.println("part 2:", slice.reduce(sorted[:3], 1, mul))
 }
