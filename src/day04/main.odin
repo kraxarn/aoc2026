@@ -49,4 +49,19 @@ main :: proc() {
 	}
 
 	fmt.println("part 1:", instructions)
+
+	lines: []string
+	lines, err = strings.split_lines(string(data))
+	fmt.assertf(err == nil, "Split error: %v", err)
+
+	barcode: string
+	barcode, err = strings.join(lines, "")
+	fmt.assertf(err == nil, "Join error: %v", err)
+
+	for i := 1; i <= len(barcode); i += 1 {
+		if is_valid(barcode, i) {
+			fmt.println("part 2:", i)
+			break
+		}
+	}
 }
